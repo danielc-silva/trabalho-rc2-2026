@@ -1,0 +1,20 @@
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# Interface de Loopback
+auto lo
+iface lo inet loopback
+
+# Interface Externa ( WAN - NAT VB)
+auto enp0s3 
+iface enp0s3 inet dhcp
+
+# Interface Interna (LAN - Rede Interna)
+auto enp0s8 
+iface enp0s8 inet static
+	address 172.16.0.1
+	netmask 255.255.0.0
+	broadcast 172.16.255.255
+
