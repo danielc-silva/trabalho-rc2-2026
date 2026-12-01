@@ -1,0 +1,5 @@
+AuthType Basic
+AuthName "Acesso Restrito - Intranet G07RC2 (IFSul)"
+AuthUserFile /etc/apache2/.htpasswd
+Require valid-user
+
