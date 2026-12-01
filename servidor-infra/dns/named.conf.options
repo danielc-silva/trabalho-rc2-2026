@@ -1,0 +1,20 @@
+acl "rede-interna" {
+	127.0.0.0/8;
+	172.16.0.0/16;
+};
+
+
+options {
+	directory "/var/cache/bind";
+	recursion yes;
+	allow-query { "rede-interna"; };
+
+	forwarders {
+	8.8.8.8;
+	1.1.1.1;
+	};	
+
+	dnssec-validation auto;
+	listen-on { 127.0.0.1; 172.16.0.1; };
+	listen-on-v6 { none; };
+};
