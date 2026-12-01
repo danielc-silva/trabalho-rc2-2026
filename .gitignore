@@ -1,0 +1,6 @@
+*.key
+*-key.pem
+id_rsa
+.htpasswd
+.DS_Store
+Thumbs.db
