@@ -1,0 +1,43 @@
+smtpd_banner = $myhostname ESMTP $mail_name (Debian/GNU)
+biff = no
+append_dot_mydomain = no
+readme_directory = no
+compatibility_level = 2
+
+# Identidade e Domínio
+myhostname = mail.g07rc2.com.br
+mydomain = g07rc2.com.br
+myorigin = /etc/mailname
+mydestination = $myhostname, g07rc2.com.br, localhost.g07rc2.com.br, localhost
+relayhost =
+mynetworks = 127.0.0.0/8 172.16.0.0/16
+inet_interfaces = all
+inet_protocols = ipv4
+
+# Entrega em formato Maildir
+home_mailbox = Maildir/
+mailbox_size_limit = 0
+recipient_delimiter = +
+
+# Configurações TLS (Certificados da CA do Grupo)
+smtpd_use_tls = yes
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+smtpd_tls_cert_file = /etc/ssl/certs/g07rc2-cert.pem
+smtpd_tls_key_file = /etc/ssl/private/g07rc2-key.pem
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+
+# Autenticação SMTP (SASL via Dovecot)
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = $myhostname
+broken_sasl_auth_clients = yes
+
+smtpd_recipient_restrictions =
+    permit_sasl_authenticated,
+    permit_mynetworks,
+    reject_unauth_destination
+
