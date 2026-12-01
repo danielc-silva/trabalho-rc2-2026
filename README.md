@@ -6,6 +6,10 @@ Repositório com os arquivos de configuração da infraestrutura de rede desenvo
 
 Montar e documentar um ambiente corporativo local utilizando três máquinas virtuais Debian integradas na mesma rede interna (`172.16.0.0/16`), cobrindo roteamento/NAT, atribuição de IPs via DHCP com reserva, acesso remoto seguro por chave SSH, resolução de nomes interna (DNS direto e reverso), hospedagem web com HTTPS e servidor de e-mail com autenticação e criptografia TLS.
 
+## Topologia
+
+![Diagrama da topologia de rede](docs/topologia.png)
+
 ## Plano de endereçamento
 
 Sub-rede interna: `172.16.0.0/16` (domínio `g07rc2.com.br`)
@@ -30,7 +34,7 @@ Sub-rede interna: `172.16.0.0/16` (domínio `g07rc2.com.br`)
   - `rede/` — configuração da interface de rede
   - `postfix/` — `main.cf` e `master.cf` (SMTP com autenticação e TLS)
   - `dovecot/` — autenticação, mailbox, sockets e TLS (`10-auth.conf`, `10-mail.conf`, `10-master.conf`, `10-ssl.conf`)
-- `docs/` — reservada para o diagrama da topologia e o relatório em PDF
+- `docs/` — diagrama da topologia (`topologia.png`) e espaço para o relatório em PDF
 - `capturas/` — reservada para os arquivos `.pcap` coletados nos testes com Wireshark
 
 ## Segurança
